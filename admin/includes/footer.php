@@ -9,7 +9,7 @@
                 <div class="d-flex align-items-center gap-3">
                     <span class="text-muted"><i class="bi bi-shield-check text-success me-1"></i> Admin v2.0</span>
                     <a href="<?= BASE_URL; ?>" target="_blank" class="text-muted">Clinic Home</a>
-                    <a href="<?= BASE_URL; ?>blogs.php" target="_blank" class="text-muted">Clinic Blog</a>
+                    <a href="<?= BASE_URL; ?>blogs" target="_blank" class="text-muted">Clinic Blog</a>
                 </div>
             </div>
         </footer>

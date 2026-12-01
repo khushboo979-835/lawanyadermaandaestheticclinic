@@ -1634,9 +1634,9 @@ try {
                 <div class="col-lg-4 col-md-6">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="transition: transform 0.25s ease, box-shadow 0.25s ease;">
                         <div class="position-relative overflow-hidden" style="height: 210px; background: #e2e8f0;">
-                            <a href="blog-details.php?slug=<?= urlencode($hPost['slug']); ?>">
+                            <a href="<?= blog_url($hPost['slug']); ?>">
                                 <?php if (!empty($hPost['featured_image'])): ?>
-                                    <img src="<?= e($hPost['featured_image']); ?>" alt="<?= e($hPost['title']); ?>" class="w-100 h-100 object-fit-cover" style="transition: transform 0.3s ease;">
+                                    <img src="<?= e(media_url($hPost['featured_image'])); ?>" alt="<?= e($hPost['title']); ?>" class="w-100 h-100 object-fit-cover" style="transition: transform 0.3s ease;">
                                 <?php else: ?>
                                     <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted"><i class="bi bi-image fs-1"></i></div>
                                 <?php endif; ?>
@@ -1654,7 +1654,7 @@ try {
                                 <span><i class="bi bi-clock me-1 text-teal"></i><?= $hPost['reading_time']; ?> min read</span>
                             </div>
                             <h5 class="fw-bold mb-2" style="font-size: 1.1rem; line-height: 1.4;">
-                                <a href="blog-details.php?slug=<?= urlencode($hPost['slug']); ?>" class="text-dark text-decoration-none">
+                                <a href="<?= blog_url($hPost['slug']); ?>" class="text-dark text-decoration-none">
                                     <?= e($hPost['title']); ?>
                                 </a>
                             </h5>
@@ -1662,7 +1662,7 @@ try {
                                 <?= e($hPost['excerpt']); ?>
                             </p>
                             <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                                <a href="blog-details.php?slug=<?= urlencode($hPost['slug']); ?>" class="fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1">
+                                <a href="<?= blog_url($hPost['slug']); ?>" class="fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1">
                                     Read Full Guide <i class="bi bi-arrow-right"></i>
                                 </a>
                                 <span class="text-muted small"><i class="bi bi-eye me-1"></i><?= $hPost['views']; ?></span>
@@ -1674,7 +1674,7 @@ try {
         </div>
 
         <div class="text-center mt-4">
-            <a href="blogs.php" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm" style="background: var(--primary-blue); border: none;">
+            <a href="<?= BASE_URL; ?>blogs" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm" style="background: var(--primary-blue); border: none;">
                 Explore All Articles & Guides <i class="bi bi-arrow-right ms-2"></i>
             </a>
         </div>

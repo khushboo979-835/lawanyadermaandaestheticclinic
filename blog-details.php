@@ -12,7 +12,7 @@ $slug = trim($_GET['slug'] ?? '');
 $id = (int)($_GET['id'] ?? 0);
 
 if (empty($slug) && $id <= 0) {
-    header('Location: blogs.php');
+    header('Location: ' . BASE_URL . 'blogs');
     exit;
 }
 
@@ -40,7 +40,7 @@ $post = $stmt->fetch();
 // If not found or draft (and not admin), redirect
 $isAdmin = isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true;
 if (!$post || ($post['status'] !== 'published' && !$isAdmin)) {
-    header('Location: blogs.php');
+    header('Location: ' . BASE_URL . 'blogs');
     exit;
 }
 
@@ -66,8 +66,9 @@ $relatedPosts = $relatedStmt->fetchAll();
 $page_title = !empty($post['meta_title']) ? $post['meta_title'] : $post['title'] . ' | Lawanya Derma Clinic';
 $page_description = !empty($post['meta_description']) ? $post['meta_description'] : $post['excerpt'];
 $page_keywords = !empty($post['meta_keywords']) ? $post['meta_keywords'] : 'dermatology, skin clinic delhi, ' . $post['category_name'];
-$page_image = !empty($post['featured_image']) ? BASE_URL . $post['featured_image'] : BASE_URL . 'assets/logo/logo.jpeg';
-$currentUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+$page_image = !empty($post['featured_image']) ? media_url($post['featured_image']) : BASE_URL . 'assets/logo/logo.jpeg';
+$currentUrl = blog_url($post['slug']);
+$page_url = $currentUrl;
 
 include 'common/head.php';
 include 'common/header.php';
@@ -104,9 +105,9 @@ include 'common/header.php';
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0" style="font-size: 0.85rem;">
                 <li class="breadcrumb-item"><a href="<?= $base_url; ?>" class="text-decoration-none">Home</a></li>
-                <li class="breadcrumb-item"><a href="blogs.php" class="text-decoration-none">Blog</a></li>
+                <li class="breadcrumb-item"><a href="<?= $base_url; ?>blogs" class="text-decoration-none">Blog</a></li>
                 <?php if (!empty($post['category_name'])): ?>
-                    <li class="breadcrumb-item"><a href="blogs.php?category=<?= urlencode($post['category_slug']); ?>" class="text-decoration-none"><?= e($post['category_name']); ?></a></li>
+                    <li class="breadcrumb-item"><a href="<?= $base_url; ?>blogs?category=<?= urlencode($post['category_slug']); ?>" class="text-decoration-none"><?= e($post['category_name']); ?></a></li>
                 <?php endif; ?>
                 <li class="breadcrumb-item active text-truncate" style="max-width: 300px;" aria-current="page"><?= e($post['title']); ?></li>
             </ol>
@@ -129,7 +130,7 @@ include 'common/header.php';
                 <!-- Article Header -->
                 <header class="mb-4">
                     <?php if (!empty($post['category_name'])): ?>
-                        <a href="blogs.php?category=<?= urlencode($post['category_slug']); ?>" class="badge px-3 py-2 rounded-pill text-decoration-none mb-3" style="background: var(--primary-blue); font-size: 0.8rem;">
+                        <a href="<?= $base_url; ?>blogs?category=<?= urlencode($post['category_slug']); ?>" class="badge px-3 py-2 rounded-pill text-decoration-none mb-3" style="background: var(--primary-blue); font-size: 0.8rem;">
                             <?= e($post['category_name']); ?>
                         </a>
                     <?php endif; ?>
@@ -173,7 +174,7 @@ include 'common/header.php';
                 <!-- Featured Image -->
                 <?php if (!empty($post['featured_image'])): ?>
                     <div class="featured-image-wrapper mb-5 rounded-4 overflow-hidden shadow-sm">
-                        <img src="<?= e($post['featured_image']); ?>" alt="<?= e($post['title']); ?>" class="w-100 img-fluid" style="max-height: 480px; object-fit: cover;">
+                        <img src="<?= e(media_url($post['featured_image'])); ?>" alt="<?= e($post['title']); ?>" class="w-100 img-fluid" style="max-height: 480px; object-fit: cover;">
                     </div>
                 <?php endif; ?>
 
@@ -238,7 +239,7 @@ include 'common/header.php';
 
                 <!-- Author Bio Box -->
                 <div class="author-card p-4 rounded-4 mb-5 border bg-white shadow-sm d-flex gap-4 align-items-center">
-                    <img src="assets/logo/logo.jpeg" alt="Lawanya Derma Clinic" class="rounded-circle border" style="width: 75px; height: 75px; object-fit: cover;">
+                    <img src="<?= $base_url; ?>assets/logo/logo.jpeg" alt="Lawanya Derma Clinic" class="rounded-circle border" style="width: 75px; height: 75px; object-fit: cover;">
                     <div>
                         <h5 class="fw-bold mb-1" style="color: var(--primary-blue);">Lawanya Derma & Aesthetic Clinic</h5>
                         <p class="small text-muted mb-2">Clinical Team & Dermatological Specialists &bull; New Delhi</p>
@@ -272,16 +273,16 @@ include 'common/header.php';
                             <?php foreach ($relatedPosts as $rPost): ?>
                                 <div class="col-md-4">
                                     <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
-                                        <a href="blog-details.php?slug=<?= urlencode($rPost['slug']); ?>" style="height: 140px; display: block; overflow: hidden; background: #e2e8f0;">
+                                        <a href="<?= blog_url($rPost['slug']); ?>" style="height: 140px; display: block; overflow: hidden; background: #e2e8f0;">
                                             <?php if (!empty($rPost['featured_image'])): ?>
-                                                <img src="<?= e($rPost['featured_image']); ?>" alt="<?= e($rPost['title']); ?>" class="w-100 h-100 object-fit-cover">
+                                                <img src="<?= e(media_url($rPost['featured_image'])); ?>" alt="<?= e($rPost['title']); ?>" class="w-100 h-100 object-fit-cover">
                                             <?php else: ?>
                                                 <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted"><i class="bi bi-image"></i></div>
                                             <?php endif; ?>
                                         </a>
                                         <div class="card-body p-3">
                                             <h6 class="card-title fw-bold mb-2">
-                                                <a href="blog-details.php?slug=<?= urlencode($rPost['slug']); ?>" class="text-dark text-decoration-none">
+                                                <a href="<?= blog_url($rPost['slug']); ?>" class="text-dark text-decoration-none">
                                                     <?= e($rPost['title']); ?>
                                                 </a>
                                             </h6>

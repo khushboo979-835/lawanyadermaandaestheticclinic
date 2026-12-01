@@ -16,7 +16,7 @@
     <div class="chat-popup" id="chatPopup">
         <div class="chat-header">
             <div class="d-flex align-items-center">
-                <img src="./assets/logo/logo.jpeg" alt="Lawanya Clinic" class="chat-avatar">
+                <img src="<?= $base_url; ?>assets/logo/logo.jpeg" alt="Lawanya Clinic" class="chat-avatar">
                 <div class="ms-3">
                     <h6 class="mb-0">Lawanya Derma Clinic</h6>
                     <small class="text-success">

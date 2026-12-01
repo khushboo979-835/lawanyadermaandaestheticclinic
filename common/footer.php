@@ -7,7 +7,7 @@
             <div class="col-lg-4 col-md-6 mb-4">
                 <div class="footer-brand-section">
                     <div class="brand-header mb-4">
-                        <img src="./assets/logo/logo.jpeg" alt="Lawanya Derma & Aesthetic Clinic" class="footer-logo mb-3">
+                        <img src="<?= $base_url; ?>assets/logo/logo.jpeg" alt="Lawanya Derma & Aesthetic Clinic" class="footer-logo mb-3">
                         <h4 class="brand-title">Lawanya Derma & Aesthetic Clinic</h4>
                         <p class="brand-tagline">Delhi's Premier Aesthetic Destination</p>
                     </div>
@@ -41,7 +41,7 @@
                     <li><a href="<?= $base_url; ?>#home" class="footer-nav-link"><i class="bi bi-house-door me-2"></i>Home</a></li>
                     <li><a href="<?= $base_url; ?>#about" class="footer-nav-link"><i class="bi bi-info-circle me-2"></i>About Us</a></li>
                     <li><a href="<?= $base_url; ?>#services" class="footer-nav-link"><i class="bi bi-heart-pulse me-2"></i>Our Services</a></li>
-                    <li><a href="<?= $base_url; ?>blogs.php" class="footer-nav-link"><i class="bi bi-journal-richtext me-2"></i>Clinical Blog</a></li>
+                    <li><a href="<?= $base_url; ?>blogs" class="footer-nav-link"><i class="bi bi-journal-richtext me-2"></i>Clinical Blog</a></li>
                     <li><a href="<?= $base_url; ?>#gallery" class="footer-nav-link"><i class="bi bi-images me-2"></i>Gallery</a></li>
                     <li><a href="<?= $base_url; ?>#contact" class="footer-nav-link"><i class="bi bi-telephone me-2"></i>Contact</a></li>
                     <li><a href="<?= $base_url; ?>admin/login.php" class="footer-nav-link" target="_blank"><i class="bi bi-lock me-2"></i>Admin Login</a></li>
@@ -52,12 +52,12 @@
             <div class="col-lg-3 col-md-6 mb-4">
                 <h5 class="footer-section-title">Our Specialties</h5>
                 <ul class="footer-services-list">
-                    <li><a href="#services" class="footer-service-link"><i class="bi bi-heart-pulse me-2"></i>Advanced Skin Treatment</a></li>
-                    <li><a href="#services" class="footer-service-link"><i class="bi bi-scissors me-2"></i>Hair Care & Restoration</a></li>
-                    <li><a href="#services" class="footer-service-link"><i class="bi bi-lightning me-2"></i>Laser Procedures</a></li>
-                    <li><a href="#services" class="footer-service-link"><i class="bi bi-activity me-2"></i>Weight Loss Programs</a></li>
-                    <li><a href="#services" class="footer-service-link"><i class="bi bi-bandaid me-2"></i>Cosmetic Procedures</a></li>
-                    <li><a href="#contact" class="footer-service-link text-accent"><i class="bi bi-calendar-check me-2"></i>Book Free Consultation</a></li>
+                    <li><a href="<?= $base_url; ?>#services" class="footer-service-link"><i class="bi bi-heart-pulse me-2"></i>Advanced Skin Treatment</a></li>
+                    <li><a href="<?= $base_url; ?>#services" class="footer-service-link"><i class="bi bi-scissors me-2"></i>Hair Care & Restoration</a></li>
+                    <li><a href="<?= $base_url; ?>#services" class="footer-service-link"><i class="bi bi-lightning me-2"></i>Laser Procedures</a></li>
+                    <li><a href="<?= $base_url; ?>#services" class="footer-service-link"><i class="bi bi-activity me-2"></i>Weight Loss Programs</a></li>
+                    <li><a href="<?= $base_url; ?>#services" class="footer-service-link"><i class="bi bi-bandaid me-2"></i>Cosmetic Procedures</a></li>
+                    <li><a href="<?= $base_url; ?>#contact" class="footer-service-link text-accent"><i class="bi bi-calendar-check me-2"></i>Book Free Consultation</a></li>
                 </ul>
             </div>
 
@@ -147,7 +147,7 @@
                 </div>
                 <div class="col-lg-4 col-md-5 text-md-end">
                     <div class="cta-buttons">
-                        <a href="#contact" class="btn btn-primary cta-btn me-2 mb-2">
+                        <a href="<?= $base_url; ?>#contact" class="btn btn-primary cta-btn me-2 mb-2">
                             <i class="bi bi-calendar-check me-2"></i>Book Consultation
                         </a>
                         <a href="tel:+917042179159" class="btn btn-outline-light cta-btn mb-2">
@@ -168,9 +168,9 @@
                 </div>
                 <div class="col-lg-3 col-md-6 text-md-end">
                     <div class="footer-legal-links">
-                        <a href="privacy-policy.php" class="legal-link">Privacy Policy</a>
+                        <a href="<?= $base_url; ?>privacy-policy.php" class="legal-link">Privacy Policy</a>
                         <span class="separator">|</span>
-                        <a href="terms-conditions.php" class="legal-link">Terms & Conditions</a>
+                        <a href="<?= $base_url; ?>terms-conditions.php" class="legal-link">Terms & Conditions</a>
                     </div>
                 </div>
             </div>

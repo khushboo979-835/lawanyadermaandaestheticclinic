@@ -201,7 +201,7 @@ $categories = $pdo->query("SELECT id, name FROM categories ORDER BY name ASC")->
                                 <span class="small text-muted"><?= date('M d, Y', strtotime($post['created_at'])); ?></span>
                             </td>
                             <td class="text-end">
-                                <a href="<?= BASE_URL; ?>blog-details.php?slug=<?= urlencode($post['slug']); ?>" target="_blank" class="btn btn-action" title="View live article">
+                                <a href="<?= blog_url($post['slug']); ?>" target="_blank" class="btn btn-action" title="View live article">
                                     <i class="bi bi-box-arrow-up-right"></i>
                                 </a>
                                 <a href="<?= ADMIN_URL; ?>post-edit.php?id=<?= $post['id']; ?>" class="btn btn-action" title="Edit post">

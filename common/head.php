@@ -3,8 +3,7 @@
 $page_title = isset($page_title) ? $page_title : 'Lawanya Derma & Aesthetic Clinic - Best Skin, Hair, Laser & Weight Loss Treatment';
 $page_description = isset($page_description) ? $page_description : 'Leading dermatology and aesthetic clinic offering advanced skin treatments, hair restoration, laser procedures, weight loss programs and OPD services in professional healthcare environment.';
 $page_keywords = isset($page_keywords) ? $page_keywords : 'dermatology, skin treatment, hair restoration, laser treatment, weight loss, aesthetic clinic, OPD services, derma clinic';
-$page_url = isset($page_url) ? $page_url : 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-$page_image = isset($page_image) ? $page_image : 'https://' . $_SERVER['HTTP_HOST'] . '/assets/logo/logo.jpeg';
+$page_url = isset($page_url) ? $page_url : 'https://' . ($_SERVER['HTTP_HOST'] ?? 'lawanyadermaandaestheticclinic.com') . ($_SERVER['REQUEST_URI'] ?? '/');
 if (!isset($base_url)) {
     $isLocal = in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1', '::1']) || strpos($_SERVER['HTTP_HOST'] ?? '', 'localhost:') === 0;
     if ($isLocal) {
@@ -17,6 +16,7 @@ if (!isset($base_url)) {
         $base_url = "https://lawanyadermaandaestheticclinic.com/";
     }
 }
+$page_image = isset($page_image) ? $page_image : $base_url . 'assets/logo/logo.jpeg';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +26,7 @@ if (!isset($base_url)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="google-site-verification" content="rAbYQ4Duddcp73iPbvWVCSO79RQV9RbisxQXN2cNWIs" />
 
     <!-- SEO Meta Tags -->
     <title><?php echo htmlspecialchars($page_title); ?></title>
@@ -55,10 +56,10 @@ if (!isset($base_url)) {
     <meta name="twitter:image" content="<?php echo htmlspecialchars($page_image); ?>">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="./assets/logo/logo.jpeg">
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/logo/logo.jpeg">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo/logo.jpeg">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/logo/logo.jpeg">
+    <link rel="icon" type="image/x-icon" href="<?= $base_url; ?>assets/logo/logo.jpeg">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= $base_url; ?>assets/logo/logo.jpeg">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= $base_url; ?>assets/logo/logo.jpeg">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= $base_url; ?>assets/logo/logo.jpeg">
 
     <!-- Bootstrap 5 CSS (Latest Version) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
@@ -72,7 +73,7 @@ if (!isset($base_url)) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="<?= $base_url; ?>assets/css/style.css">
 
     <!-- Structured Data for Medical Business -->
     <script type="application/ld+json">

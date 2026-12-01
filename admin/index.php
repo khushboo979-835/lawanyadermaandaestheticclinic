@@ -53,7 +53,7 @@ try {
         <a href="<?= ADMIN_URL; ?>post-create.php" class="btn btn-primary-clinic d-inline-flex align-items-center">
             <i class="bi bi-plus-circle me-2"></i> Create New Post
         </a>
-        <a href="<?= BASE_URL; ?>blogs.php" target="_blank" class="btn btn-outline-secondary d-inline-flex align-items-center">
+        <a href="<?= BASE_URL; ?>blogs" target="_blank" class="btn btn-outline-secondary d-inline-flex align-items-center">
             <i class="bi bi-box-arrow-up-right me-2"></i> Visit Blog
         </a>
     </div>
@@ -195,7 +195,7 @@ try {
                                         <span class="text-muted fw-semibold"><i class="bi bi-eye me-1"></i><?= $post['views']; ?></span>
                                     </td>
                                     <td class="text-end">
-                                        <a href="<?= BASE_URL; ?>blog-details.php?slug=<?= urlencode($post['slug']); ?>" target="_blank" class="btn btn-action" title="View live article">
+                                        <a href="<?= blog_url($post['slug']); ?>" target="_blank" class="btn btn-action" title="View live article">
                                             <i class="bi bi-box-arrow-up-right"></i>
                                         </a>
                                         <a href="<?= ADMIN_URL; ?>post-edit.php?id=<?= $post['id']; ?>" class="btn btn-action" title="Edit post">

@@ -58,7 +58,7 @@ $currentScript = basename($_SERVER['PHP_SELF'] ?? '');
         </a>
 
         <div class="sidebar-category">Live Website</div>
-        <a href="<?= BASE_URL; ?>blogs.php" target="_blank" class="nav-link-custom">
+        <a href="<?= BASE_URL; ?>blogs" target="_blank" class="nav-link-custom">
             <i class="bi bi-newspaper"></i>
             <span>Browse Blog</span>
             <i class="bi bi-box-arrow-up-right ms-auto fs-6 text-muted"></i>

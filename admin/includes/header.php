@@ -110,7 +110,7 @@ $pageTitle = $pageTitle ?? 'Admin Dashboard';
                         </li>
                         <li><a class="dropdown-item py-2" href="<?= ADMIN_URL; ?>profile.php"><i class="bi bi-person me-2 text-primary"></i> My Profile</a></li>
                         <li><a class="dropdown-item py-2" href="<?= ADMIN_URL; ?>settings.php"><i class="bi bi-gear me-2 text-primary"></i> Clinic Settings</a></li>
-                        <li><a class="dropdown-item py-2" href="<?= BASE_URL; ?>blogs.php" target="_blank"><i class="bi bi-journal-richtext me-2 text-primary"></i> Public Blog</a></li>
+                        <li><a class="dropdown-item py-2" href="<?= BASE_URL; ?>blogs" target="_blank"><i class="bi bi-journal-richtext me-2 text-primary"></i> Public Blog</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item py-2 text-danger" href="<?= ADMIN_URL; ?>logout.php"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</a></li>
                     </ul>

@@ -84,6 +84,7 @@ $page_title = !empty($currentCategory)
     : 'Dermatology & Aesthetic Blog | Expert Skin & Hair Care Articles | Lawanya Derma';
 $page_description = 'Explore expert dermatological insights, skin rejuvenation secrets, hair restoration advice, and laser aesthetics from Dr. Lawanya and team in New Delhi.';
 $page_keywords = 'dermatology blog delhi, skin clinic articles, hair loss guide, laser treatment benefits, aesthetic clinic tips';
+$page_url = BASE_URL . 'blogs' . (!empty($currentCategory) ? '?category=' . urlencode($currentCategory['slug']) : '');
 
 include 'common/head.php';
 include 'common/header.php';
@@ -105,7 +106,7 @@ include 'common/header.php';
                 </p>
 
                 <!-- Blog Search Bar -->
-                <form action="blogs.php" method="GET" class="max-w-600 mx-auto" style="max-width: 580px;">
+                <form action="<?= $base_url; ?>blogs" method="GET" class="max-w-600 mx-auto" style="max-width: 580px;">
                     <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white p-1 border">
                         <span class="input-group-text bg-transparent border-0 ps-3 text-muted">
                             <i class="bi bi-search"></i>
@@ -125,11 +126,11 @@ include 'common/header.php';
 <section class="py-3 bg-white border-bottom sticky-top" style="top: 75px; z-index: 990;">
     <div class="container">
         <div class="d-flex align-items-center gap-2 overflow-auto py-1" style="white-space: nowrap;">
-            <a href="blogs.php" class="btn btn-sm rounded-pill px-3 <?= empty($categorySlug) ? 'btn-primary' : 'btn-outline-secondary'; ?>" style="<?= empty($categorySlug) ? 'background: var(--primary-blue); border-color: var(--primary-blue);' : ''; ?>">
+            <a href="<?= $base_url; ?>blogs" class="btn btn-sm rounded-pill px-3 <?= empty($categorySlug) ? 'btn-primary' : 'btn-outline-secondary'; ?>" style="<?= empty($categorySlug) ? 'background: var(--primary-blue); border-color: var(--primary-blue);' : ''; ?>">
                 All Topics
             </a>
             <?php foreach ($categories as $cat): ?>
-                <a href="blogs.php?category=<?= urlencode($cat['slug']); ?>" 
+                <a href="<?= $base_url; ?>blogs?category=<?= urlencode($cat['slug']); ?>" 
                    class="btn btn-sm rounded-pill px-3 <?= ($categorySlug === $cat['slug']) ? 'btn-primary' : 'btn-outline-secondary'; ?>"
                    style="<?= ($categorySlug === $cat['slug']) ? 'background: var(--primary-blue); border-color: var(--primary-blue);' : ''; ?>">
                     <?= e($cat['name']); ?> (<?= $cat['post_count']; ?>)
@@ -155,7 +156,7 @@ include 'common/header.php';
                             </strong>
                             (<?= $totalPosts; ?> articles found)
                         </span>
-                        <a href="blogs.php" class="btn btn-sm btn-outline-danger">Clear Filter</a>
+                        <a href="<?= $base_url; ?>blogs" class="btn btn-sm btn-outline-danger">Clear Filter</a>
                     </div>
                 <?php endif; ?>
 
@@ -164,7 +165,7 @@ include 'common/header.php';
                         <i class="bi bi-journal-x display-3 text-muted mb-3 d-block"></i>
                         <h4 class="fw-bold text-dark">No Articles Found</h4>
                         <p class="text-muted">We couldn't find any articles matching your search query. Try exploring other categories or keywords.</p>
-                        <a href="blogs.php" class="btn btn-primary rounded-pill mt-2">View All Articles</a>
+                        <a href="<?= $base_url; ?>blogs" class="btn btn-primary rounded-pill mt-2">View All Articles</a>
                     </div>
                 <?php else: ?>
                     <div class="row g-4">
@@ -173,9 +174,9 @@ include 'common/header.php';
                                 <article class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden blog-card hover-lift transition">
                                     <!-- Featured Image & Badge Overlay -->
                                     <div class="position-relative overflow-hidden" style="height: 220px; background-color: #e2e8f0;">
-                                        <a href="blog-details.php?slug=<?= urlencode($post['slug']); ?>">
+                                        <a href="<?= blog_url($post['slug']); ?>">
                                             <?php if (!empty($post['featured_image'])): ?>
-                                                <img src="<?= e($post['featured_image']); ?>" alt="<?= e($post['title']); ?>" class="w-100 h-100 object-fit-cover blog-card-img">
+                                                <img src="<?= e(media_url($post['featured_image'])); ?>" alt="<?= e($post['title']); ?>" class="w-100 h-100 object-fit-cover blog-card-img">
                                             <?php else: ?>
                                                 <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
                                                     <i class="bi bi-image fs-1"></i>
@@ -199,7 +200,7 @@ include 'common/header.php';
 
                                         <!-- Title -->
                                         <h5 class="card-title fw-bold mb-2 lh-base" style="font-size: 1.15rem;">
-                                            <a href="blog-details.php?slug=<?= urlencode($post['slug']); ?>" class="text-dark text-decoration-none blog-title-link">
+                                            <a href="<?= blog_url($post['slug']); ?>" class="text-dark text-decoration-none blog-title-link">
                                                 <?= e($post['title']); ?>
                                             </a>
                                         </h5>
@@ -211,7 +212,7 @@ include 'common/header.php';
 
                                         <!-- Read More Link -->
                                         <div class="pt-3 border-top d-flex align-items-center justify-content-between">
-                                            <a href="blog-details.php?slug=<?= urlencode($post['slug']); ?>" class="fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1">
+                                            <a href="<?= blog_url($post['slug']); ?>" class="fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1">
                                                 Read Article <i class="bi bi-arrow-right"></i>
                                             </a>
                                             <span class="text-muted small"><i class="bi bi-eye me-1"></i><?= $post['views']; ?></span>
@@ -282,7 +283,7 @@ include 'common/header.php';
                     <ul class="list-unstyled mb-0">
                         <?php foreach ($categories as $cat): ?>
                             <li class="mb-2">
-                                <a href="blogs.php?category=<?= urlencode($cat['slug']); ?>" class="d-flex justify-content-between align-items-center text-decoration-none py-1 text-muted hover-primary">
+                                <a href="<?= $base_url; ?>blogs?category=<?= urlencode($cat['slug']); ?>" class="d-flex justify-content-between align-items-center text-decoration-none py-1 text-muted hover-primary">
                                     <span><?= e($cat['name']); ?></span>
                                     <span class="badge rounded-pill bg-light text-primary border"><?= $cat['post_count']; ?></span>
                                 </a>
@@ -300,7 +301,7 @@ include 'common/header.php';
                         <?php foreach ($recentPosts as $rPost): ?>
                             <div class="d-flex gap-3 align-items-center">
                                 <?php if (!empty($rPost['featured_image'])): ?>
-                                    <img src="<?= e($rPost['featured_image']); ?>" alt="Thumb" class="rounded-3 object-fit-cover" style="width: 70px; height: 60px; min-width: 70px;">
+                                    <img src="<?= e(media_url($rPost['featured_image'])); ?>" alt="Thumb" class="rounded-3 object-fit-cover" style="width: 70px; height: 60px; min-width: 70px;">
                                 <?php else: ?>
                                     <div class="rounded-3 bg-light d-flex align-items-center justify-content-center text-muted" style="width: 70px; height: 60px; min-width: 70px;">
                                         <i class="bi bi-image"></i>
@@ -308,7 +309,7 @@ include 'common/header.php';
                                 <?php endif; ?>
                                 <div>
                                     <h6 class="mb-1" style="font-size: 0.92rem; line-height: 1.35;">
-                                        <a href="blog-details.php?slug=<?= urlencode($rPost['slug']); ?>" class="text-dark text-decoration-none hover-primary">
+                                        <a href="<?= blog_url($rPost['slug']); ?>" class="text-dark text-decoration-none hover-primary">
                                             <?= e($rPost['title']); ?>
                                         </a>
                                     </h6>

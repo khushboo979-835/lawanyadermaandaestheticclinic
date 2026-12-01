@@ -37,7 +37,7 @@
         <div class="container-fluid">
             <!-- Logo/Brand -->
             <a class="navbar-brand d-flex align-items-center" href="<?=  $base_url; ?>">
-                <img src="./assets/logo/logo.jpeg" alt="Lawanya Derma & Aesthetic Clinic" width="70" class="me-2 rounded img-fluid">
+                <img src="<?= $base_url; ?>assets/logo/logo.jpeg" alt="Lawanya Derma & Aesthetic Clinic" width="70" class="me-2 rounded img-fluid">
                 <div>
                     <h4 class="mb-0 fw-bold">Lawanya Derma</h4>
                     <small class="text-muted">& Aesthetic Clinic</small>
@@ -82,7 +82,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link <?= in_array(basename($_SERVER['PHP_SELF'] ?? ''), ['blogs.php', 'blog-details.php']) ? 'active' : ''; ?>" href="<?= $base_url; ?>blogs.php">
+                        <a class="nav-link <?= in_array(basename($_SERVER['PHP_SELF'] ?? ''), ['blogs.php', 'blog-details.php']) ? 'active' : ''; ?>" href="<?= $base_url; ?>blogs">
                             <i class="bi bi-journal-richtext me-1"></i>Blog
                         </a>
                     </li>
@@ -100,7 +100,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#contact" class="btn btn-primary btn-sm">
+                        <a href="<?= (basename($_SERVER['PHP_SELF'] ?? '') === 'index.php') ? '' : $base_url; ?>#contact" class="btn btn-primary btn-sm">
                             <i class="bi bi-calendar-check me-1"></i>Book Appointment
                         </a>
                     </li>

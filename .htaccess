@@ -1,0 +1,10 @@
+Options -MultiViews
+RewriteEngine On
+
+# Route /blogs and /blogs/ to blogs.php
+RewriteRule ^blogs/?$ blogs.php [L,QSA]
+
+# Route /blogs/<slug> to blog-details.php?slug=<slug>
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^blogs/([^/]+)/?$ blog-details.php?slug=$1 [L,QSA]

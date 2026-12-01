@@ -158,3 +158,28 @@ function time_ago($datetime) {
     if ($diff < 604800) return floor($diff / 86400) . ' days ago';
     return date('M d, Y', $time);
 }
+
+/**
+ * Generate SEO-friendly clean blog URL: domain.com/blogs/<slug>
+ */
+function blog_url($slug = '') {
+    $slug = trim((string)$slug);
+    if ($slug === '') {
+        return BASE_URL . 'blogs';
+    }
+    return BASE_URL . 'blogs/' . rawurlencode($slug);
+}
+
+/**
+ * Resolve asset or uploaded image path to full URL
+ */
+function media_url($path) {
+    $path = trim((string)$path);
+    if ($path === '') {
+        return BASE_URL . 'assets/logo/logo.jpeg';
+    }
+    if (preg_match('#^https?://#i', $path)) {
+        return $path;
+    }
+    return BASE_URL . ltrim($path, '/');
+}

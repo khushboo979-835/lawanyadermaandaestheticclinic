@@ -168,7 +168,7 @@ $categories = $pdo->query("SELECT id, name FROM categories ORDER BY name ASC")->
         <h2 class="mb-0 fw-bold" style="color: var(--primary-dark);">Edit Blog Post</h2>
     </div>
     <div class="d-flex gap-2">
-        <a href="<?= BASE_URL; ?>blog-details.php?slug=<?= urlencode($slug); ?>" target="_blank" class="btn btn-outline-primary">
+        <a href="<?= blog_url($slug); ?>" target="_blank" class="btn btn-outline-primary">
             <i class="bi bi-box-arrow-up-right me-1"></i> View Live
         </a>
         <a href="<?= ADMIN_URL; ?>posts.php" class="btn btn-outline-secondary">
@@ -211,7 +211,7 @@ $categories = $pdo->query("SELECT id, name FROM categories ORDER BY name ASC")->
                     <div class="mb-3">
                         <label for="postSlug" class="form-label">URL Slug</label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light text-muted" style="font-size: 0.85rem;"><?= BASE_URL; ?>blog-details.php?slug=</span>
+                            <span class="input-group-text bg-light text-muted" style="font-size: 0.85rem;"><?= BASE_URL; ?>blogs/</span>
                             <input type="text" class="form-control" id="postSlug" name="slug" value="<?= e($slug); ?>">
                         </div>
                     </div>

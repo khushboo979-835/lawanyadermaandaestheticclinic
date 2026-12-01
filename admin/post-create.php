@@ -197,7 +197,7 @@ $categories = $pdo->query("SELECT id, name FROM categories ORDER BY name ASC")->
                     <div class="mb-3">
                         <label for="postSlug" class="form-label">URL Slug</label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light text-muted" style="font-size: 0.85rem;"><?= BASE_URL; ?>blog-details.php?slug=</span>
+                            <span class="input-group-text bg-light text-muted" style="font-size: 0.85rem;"><?= BASE_URL; ?>blogs/</span>
                             <input type="text" class="form-control" id="postSlug" name="slug" placeholder="complete-guide-to-laser-skin-resurfacing" value="<?= e($slug); ?>">
                         </div>
                         <small class="text-muted">Auto-generated from title. Uses URL-friendly lowercase letters and dashes.</small>
